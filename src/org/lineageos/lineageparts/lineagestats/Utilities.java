@@ -85,8 +85,9 @@ public class Utilities {
      * @return Whether or not stats collection is enabled.
      */
     public static boolean isStatsCollectionEnabled(Context context) {
-        return LineageSettings.Secure.getInt(context.getContentResolver(),
-                LineageSettings.Secure.STATS_COLLECTION, 1) != 0;
+        // Isoline: never report to LineageOS's statistics server, whatever the setting
+        // (it defaults to on, and the setup wizard writes it).
+        return false;
     }
 
     /**
